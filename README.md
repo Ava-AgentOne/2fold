@@ -9,6 +9,12 @@
 <p align="center"><b>A Markdown reader and editor for the Mac.</b><br>
 Small (8.5 MB), fast, fully offline. No ads, no account, no subscription.</p>
 
+<p align="center">
+  <a href="https://github.com/Ava-AgentOne/2fold/releases/latest"><strong>Download the latest version</strong></a>
+  · <a href="CHANGELOG.md">What's new</a><br>
+  For Macs with Apple Silicon (M1 or newer) and macOS 14 or newer.
+</p>
+
 ## What it does
 
 **Reading**
@@ -45,6 +51,19 @@ Small (8.5 MB), fast, fully offline. No ads, no account, no subscription.</p>
   three page widths.
 - Print and Export as PDF, laid out for paper.
 - **Finder preview:** select a Markdown file in Finder and press Space to see it drawn.
+
+## Install
+
+2fold needs a Mac with Apple Silicon (M1 or newer) and macOS 14 or newer.
+
+1. Download `2fold-<version>.dmg` from the
+   [latest release](https://github.com/Ava-AgentOne/2fold/releases/latest).
+2. Open it and drag **2fold** onto **Applications**.
+3. Open 2fold from Applications. The first time, macOS says it can't check 2fold, because 2fold
+   isn't signed through Apple's paid developer program. Click **Done**, open **System Settings ›
+   Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
+
+The Finder preview (select a Markdown file and press Space) works once 2fold has been opened.
 
 ## Make it the Markdown app
 

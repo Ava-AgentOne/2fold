@@ -46,6 +46,15 @@ pages, coral #): he turned down new icons.
 ## Build and test
 
 - `./build.sh` → `build/2fold.app` · `--selftest` → 42 checks, no window · `--install`.
+- **Releases** (only when he asks): set the version in `Resources/Info.plist`, add a
+  `## <version>` section to `CHANGELOG.md` (its "- " lines become the release page's notes:
+  write them for people who use 2fold), commit and push, then `./release.sh publish <version>`.
+  It builds, self-tests, checks the signature and that no file holds this Mac's paths, makes
+  `2fold-<version>.dmg` (2fold + a shortcut to Applications) and publishes it as the newest
+  GitHub release; the README's download link always points at the newest. `./release.sh notes
+  <version>` rewrites a release page. No paid Apple Developer ID (like Baro): a first open needs
+  System Settings › Privacy & Security › Open Anyway, once. No self-updater (Baro has one):
+  people download a new version by hand. Apple Silicon only (the build is arm64).
 - No Xcode on this Mac (Command Line Tools only). `build.sh` hand-assembles the bundle and
   adds the platform/SDK keys Xcode would write (`CFBundleSupportedPlatforms`, `DTPlatformName`,
   `DTSDKName`…): **without them the Finder preview fails to start**.
@@ -74,6 +83,7 @@ pages, coral #): he turned down new icons.
 ```
 2fold/
 ├── build.sh, Package.swift          build (SwiftPM, three targets)
+├── release.sh, CHANGELOG.md         GitHub releases (disk image + notes); LICENSE (MIT)
 ├── Sources/TwofoldCore/             shared: TextCoding (encodings, CRLF, BOM),
 │                                    MarkdownOutline (headings, LineIndex, WordCount)
 ├── Sources/Twofold/                 the app
@@ -146,6 +156,7 @@ pages, coral #): he turned down new icons.
   (name logo, version, licences link); Settings window.
 - Finder Space-bar preview (data-based Quick Look extension, sandboxed, read-only home
   access for pictures, no network; diagrams shown as text with a note).
+- Download: GitHub releases (a disk image per version); the README links to the newest.
 - Selftest: 42 checks.
 
 ## Open ideas (not built)

@@ -1,6 +1,9 @@
 # build output
 .build/
 build/
+
+# what release.sh builds for each version (disk image, page): it goes to GitHub, not into git
+release/
 .DS_Store
 
 # written into this folder by the Claude Code projects hub: never commit
