@@ -181,9 +181,17 @@ and Settings windows are now kept when closed, so opening them again is safe.
 replaced, or compare 2fold with it: 2fold stands on its own (your wish, 2026-12-10). Nothing
 in the app itself ever named it.
 
+### On GitHub (2026-12-10, your yes)
+
+2fold is public now: **github.com/Ava-AgentOne/2fold**, with the MIT licence, like Baro
+(anyone may use and change the code if they keep the line "Copyright (c) 2026 Ava-AgentOne").
+Checked before publishing: nothing personal in any file or in the history, no passwords or
+keys, and the only author shown is Ava-AgentOne. The README now also says which macOS 2fold
+needs (14 or later) and which licence it has.
+
 ## Not done / to decide
 
 - Not checked by eye in the app (windows were behind others, where macOS stops drawing
   web pages): the Read-view divider fix. Checked in code and by the layout.
-- First git commit made 2026-12-10, kept on this Mac (no GitHub repository, nothing pushed).
+- On GitHub since 2026-12-10 (public, MIT). New changes go there only when you say so.
 - Ideas: Export as HTML, Quick Look thumbnails, wiki-links, a signed release if shared.

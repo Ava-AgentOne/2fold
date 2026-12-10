@@ -5,6 +5,7 @@ built 2026-12-09. The owner asked for: a proper reader, plus editing, plus the F
 Space-bar preview, using the Markdown app he had until then as the reference. Installed at
 /Applications/2fold.app.
 Bundle id `com.avaagentone.twofold`; the Finder preview is `com.avaagentone.twofold.quicklook`.
+**Public on GitHub** since 2026-12-10: `Ava-AgentOne/2fold`, MIT licence (like Baro).
 
 ## The name
 
@@ -30,7 +31,7 @@ pages, coral #): he turned down new icons.
    plans start from what 2fold already does.
 4. **Run `./build.sh --selftest` after every change** and add a check for every bug fixed.
    Install with `./build.sh --install` (it quits 2fold, replaces it, re-registers the preview).
-5. **Nothing personal in the repository** (in case it ever goes public, like Baro): commits
+5. **Nothing personal in the repository** (it is public on GitHub, like Baro): commits
    use the repo-local identity `Ava-AgentOne <261984532+Ava-AgentOne@users.noreply.github.com>`;
    test files that are the owner's own documents stay out of git (see `.gitignore`);
    `build.sh` strips the debug maps that would contain the build path. Commit or push only

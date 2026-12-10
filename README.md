@@ -53,7 +53,7 @@ file ▸ Open with ▸ 2fold ▸ Change All.
 
 ## Building
 
-No Xcode needed, only the Command Line Tools:
+Needs macOS 14 (Sonoma) or later. No Xcode needed, only the Command Line Tools:
 
 ```bash
 ./build.sh             # builds build/2fold.app
@@ -64,3 +64,7 @@ No Xcode needed, only the Command Line Tools:
 The open-source libraries 2fold draws with are in `Web/vendor`, fetched at fixed versions
 by `Scripts/fetch-vendor.sh`. Their licences are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 and inside the app (Help ▸ Open-Source Licences).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The bundled libraries keep their own licences (above).
