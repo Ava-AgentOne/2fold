@@ -34,6 +34,7 @@ notes() {
     on && /^- /' CHANGELOG.md
 }
 
+# The release page. One line per paragraph: GitHub keeps every line break on a release page.
 page() {
   printf "What's new in 2fold %s:\n\n" "$VERSION"
   notes
@@ -41,11 +42,7 @@ page() {
 
 ## Get it
 
-Download \`$DMG\` below, open it and drag 2fold into Applications. The first time you open
-2fold, macOS says it can't check it, because 2fold isn't signed through Apple's paid developer
-program: click Done, then open System Settings › Privacy & Security, scroll down and click
-**Open Anyway** (once). The Finder preview (select a Markdown file and press Space) works once
-2fold has been opened.
+Download \`$DMG\` below, open it and drag 2fold into Applications. The first time you open 2fold, macOS says it can't check it, because 2fold isn't signed through Apple's paid developer program: click Done, then open System Settings › Privacy & Security, scroll down and click **Open Anyway** (once). The Finder preview (select a Markdown file and press Space) works once 2fold has been opened.
 
 2fold needs a Mac with Apple Silicon (M1 or newer) and macOS 14 or newer.
 EOF

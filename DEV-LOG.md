@@ -189,9 +189,29 @@ Checked before publishing: nothing personal in any file or in the history, no pa
 keys, and the only author shown is Ava-AgentOne. The README now also says which macOS 2fold
 needs (14 or later) and which licence it has.
 
+### Download on GitHub (2026-12-10, your yes)
+
+People can now download 2fold: the "Download the latest version" link at the top of the README
+leads to **github.com/Ava-AgentOne/2fold/releases/latest**. Version 1.0 is a 3.6 MB disk image:
+open it and drag 2fold onto Applications. The README and the release page say how to get past
+macOS's warning the first time (System Settings › Privacy & Security › Open Anyway, once), as
+for Baro: 2fold isn't signed through Apple's paid developer program either.
+
+Made by `./release.sh publish <version>`, like Baro's but without Baro's self-updater: it
+builds, runs the self-test, checks the app's signature and that no file holds this Mac's paths,
+makes the disk image and publishes it with the notes from the new `CHANGELOG.md`.
+
+Checked: a dry run first (the disk image opened: 2fold plus a shortcut to Applications, the
+signature fine, the Finder preview inside); then the file downloaded through the README's link
+was identical to the one built here, and the app inside checked out. The release page's install
+paragraph first broke mid-sentence (GitHub keeps every line break there); fixed.
+Not checked: the first launch on another Mac (this Mac has 2fold already), including when the
+Finder preview starts working there. Apple Silicon only, like Baro.
+
 ## Not done / to decide
 
 - Not checked by eye in the app (windows were behind others, where macOS stops drawing
   web pages): the Read-view divider fix. Checked in code and by the layout.
 - On GitHub since 2026-12-10 (public, MIT). New changes go there only when you say so.
-- Ideas: Export as HTML, Quick Look thumbnails, wiki-links, a signed release if shared.
+- Not tried on another Mac: the download's first launch, and when its Finder preview starts working.
+- Ideas: Export as HTML, Quick Look thumbnails, wiki-links, updates from inside the app (as Baro does), an Intel build.
