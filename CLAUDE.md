@@ -45,16 +45,17 @@ pages, coral #): he turned down new icons.
 
 ## Build and test
 
-- `./build.sh` → `build/2fold.app` · `--selftest` → 42 checks, no window · `--install`.
-- **Releases** (only when he asks): set the version in `Resources/Info.plist`, add a
-  `## <version>` section to `CHANGELOG.md` (its "- " lines become the release page's notes:
-  write them for people who use 2fold), commit and push, then `./release.sh publish <version>`.
-  It builds, self-tests, checks the signature and that no file holds this Mac's paths, makes
-  `2fold-<version>.dmg` (2fold + a shortcut to Applications) and publishes it as the newest
-  GitHub release; the README's download link always points at the newest. `./release.sh notes
-  <version>` rewrites a release page. No paid Apple Developer ID (like Baro): a first open needs
-  System Settings › Privacy & Security › Open Anyway, once. No self-updater (Baro has one):
-  people download a new version by hand. Apple Silicon only (the build is arm64).
+- `./build.sh` → `build/2fold.app` · `--selftest` → 45 checks, no window · `--install`.
+- **Releases** (only when he asks), Baro's way: set the version in `Resources/Info.plist` (and
+  `QuickLook-Info.plist`), add a `## <version>` section to `CHANGELOG.md` (its "- " lines are the
+  release page's notes and the update window's "What's new": write them for people who use 2fold),
+  run `TMPDIR=<scratchpad> Scripts/test-update.sh` (19 checks, offline), commit and push, then
+  `./release.sh test <version>`: it builds, self-tests, checks the signature and that no file holds
+  this Mac's paths, makes `2fold-<version>.zip` (what the updater downloads), the disk image and a
+  signed `latest.json`, and publishes a TEST release (a pre-release: no copy is offered it). Try it
+  here with the line it prints, then `./release.sh promote <version>` on his word. `./release.sh
+  notes <version>` rewrites a release page. No paid Apple Developer ID (like Baro): a first open
+  needs System Settings › Privacy & Security › Open Anyway, once. Apple Silicon only (arm64).
 - No Xcode on this Mac (Command Line Tools only). `build.sh` hand-assembles the bundle and
   adds the platform/SDK keys Xcode would write (`CFBundleSupportedPlatforms`, `DTPlatformName`,
   `DTSDKName`…): **without them the Finder preview fails to start**.
@@ -83,7 +84,8 @@ pages, coral #): he turned down new icons.
 ```
 2fold/
 ├── build.sh, Package.swift          build (SwiftPM, three targets)
-├── release.sh, CHANGELOG.md         GitHub releases (disk image + notes); LICENSE (MIT)
+├── release.sh, CHANGELOG.md         GitHub releases (test, promote); LICENSE (MIT)
+├── Scripts/release-tool.swift, test-update.sh   release key + latest.json; offline updater tests
 ├── Sources/TwofoldCore/             shared: TextCoding (encodings, CRLF, BOM),
 │                                    MarkdownOutline (headings, LineIndex, WordCount)
 ├── Sources/Twofold/                 the app
@@ -96,6 +98,7 @@ pages, coral #): he turned down new icons.
 │   ├── Editor, MarkdownHighlighter  NSTextView (TextKit 1) + colouring in background slices
 │   ├── Sidebar, Bars, LinkOpener, SelfTest
 │   ├── Wordmark                     the name logo (drawn in code) + the About window
+│   ├── Update/                      Updater (check, download, verify, swap), UpdateFeed, UpdateWindow
 ├── Sources/TwofoldQuickLook/        Finder preview: runs twofold-render.js in JavaScriptCore
 ├── Web/                             the reading view: index.html, twofold.css, twofold-render.js
 │                                    (Markdown → HTML, no DOM: shared with the preview),
@@ -135,7 +138,33 @@ pages, coral #): he turned down new icons.
   work: `srcset` addresses are resolved next to the file. The Finder preview drops the
   `<source>`s and shows the `<img>`.
 
-## Capability inventory (v1.0, updated 2026-12-10)
+## Updates (1.1, 2026-12-10: Baro's updater, carried over)
+
+- **Feed:** each release carries `latest.json` (version, notes, minimum macOS, the zip's URL,
+  SHA-256, size and Ed25519 signature); 2fold reads `releases/latest/download/latest.json`, the
+  newest non-test release. Test releases are pre-releases, never "latest".
+- **Checks:** a minute after launch, then every 6 h (1 h after a failed one), unless Settings ›
+  Software update › "Check for new versions automatically" is off (`checkForUpdates`, on by
+  default). A newer version opens the update window by itself, once per version, without taking
+  the keyboard (`updateWindowShown`), and 2fold ▸ Check for Updates… reads "Update to 2fold X…".
+- **Install:** only from `releases/download/`; SHA-256, signature (public half `TwofoldUpdatePublicKey`
+  in Info.plist; a build without it installs nothing), bundle id, version, code signature. Then
+  the documents are saved and closed like File ▸ Close All (Cancel stops the install, nothing
+  changed), a script (`posix_spawn` + `POSIX_SPAWN_SETSID`) swaps the app with a backup, strips
+  quarantine, re-registers the Finder preview (`lsregister -f`, `pluginkit -a`, `qlmanage -r`)
+  and reopens 2fold with the same documents. `swap.log` goes into the system log at the next start
+  (subsystem `com.avaagentone.twofold`, category `update`).
+- **The release key:** private half only in this Mac's Keychain (item "2fold release key",
+  account "release", made 2026-12-10 with `create-key` on his OK). Never print, log or commit
+  it. Backup: `swift Scripts/release-tool.swift backup-key`, which **he runs himself** (clipboard →
+  his password manager); `restore-key` for another Mac; `rotate-key` / `forget-previous-key` as
+  in Baro. If it were lost, people would download the next version by hand once.
+- **Test switches** (launch arguments only): `--test-update-feed <url>` (files next to it; checks
+  after 2 s; no welcome window), `--test-pretend-version <v>`, `--test-install-now`, and
+  `--check-update` (prints what the feed offers).
+- 1.0 has no updater: its copies move to 1.1 by hand, once.
+
+## Capability inventory (v1.1, updated 2026-12-10)
 
 - Opens .md/.markdown/.mdown/.mkd/.mkdn/.mdwn/.mdtxt/.mdtext (and plain text as an
   alternate). **The owner's default app for Markdown since 2026-12-09** (he said yes;
@@ -157,7 +186,8 @@ pages, coral #): he turned down new icons.
 - Finder Space-bar preview (data-based Quick Look extension, sandboxed, read-only home
   access for pictures, no network; diagrams shown as text with a note).
 - Download: GitHub releases (a disk image per version); the README links to the newest.
-- Selftest: 42 checks.
+- Updates from inside the app (1.1): see "Updates" above.
+- Selftest: 45 checks.
 
 ## Open ideas (not built)
 

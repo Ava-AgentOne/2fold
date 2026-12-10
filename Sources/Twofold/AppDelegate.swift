@@ -6,6 +6,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var welcome: NSWindowController?
     private var settings: NSWindowController?
     private var about: NSWindowController?
+    /// New versions: the update window, 2fold ▸ Check for Updates…, Settings' section.
+    private(set) var updater: Updater!
+    private var updateWindow: UpdateWindowController?
     private var lastSnapshot: [String] = []
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -16,9 +19,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         NSApp.mainMenu = MainMenu.build()
         Prefs.applyAppearance()
         lastSnapshot = Prefs.snapshot
+        let updater = Updater()
+        let updateWindow = UpdateWindowController(updater: updater)
+        updater.onShowWindow = { [weak updateWindow] activate in updateWindow?.show(activate: activate) }
+        self.updater = updater
+        self.updateWindow = updateWindow
         // Any change to 2fold's settings (menus or the Settings window) reaches every window.
         NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
             guard let self else { return }
+            MainActor.assumeIsolated { self.updater?.settingsChanged() }   // checks switched on or off
             let now = Prefs.snapshot
             if now != self.lastSnapshot {
                 self.lastSnapshot = now
@@ -27,11 +36,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
     }
 
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        updater.start()
+    }
+
     /// A file opened: the welcome window has done its job.
     func closeWelcome() { welcome?.close() }
 
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
-        showWelcome(nil)
+        // Update tests (--test-update-feed) expect the update window alone.
+        if updater?.testing != true { showWelcome(nil) }
         return false
     }
 
@@ -63,7 +77,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     @objc func showSettings(_ sender: Any?) {
         if settings == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(updater: updater) { [weak self] in
+                self?.updateWindow?.show(activate: true)
+            }))
             window.title = "2fold Settings"
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false   // kept for the next time it's opened
@@ -89,6 +105,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             about = NSWindowController(window: window)
         }
         about?.showWindow(nil)
+    }
+
+    /// 2fold ▸ Check for Updates… (it reads "Update to 2fold <version>…" once one waits).
+    @MainActor @objc func checkForUpdates(_ sender: Any?) {
+        updateWindow?.show(activate: true)
+        if updater.release == nil, updater.installState == .idle { updater.checkNow() }
     }
 
     @objc func openFeatureTour(_ sender: Any?) { openBundledCopy("Feature Tour", as: "Feature Tour.md") }
@@ -131,6 +153,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
         switch item.action {
+        case #selector(checkForUpdates(_:)):
+            item.title = updater?.release.map { "Update to 2fold \($0.version)…" } ?? "Check for Updates…"
         case #selector(chooseAppearance(_:)): item.state = Prefs.appearance == ["system", "light", "dark"][item.tag] ? .on : .off
         case #selector(chooseReadingFont(_:)): item.state = Prefs.readingFont == (item.tag == 0 ? "sans" : "serif") ? .on : .off
         case #selector(choosePageWidth(_:)): item.state = Prefs.pageWidth == ["readable", "wide", "full"][item.tag] ? .on : .off

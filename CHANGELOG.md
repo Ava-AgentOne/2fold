@@ -1,7 +1,14 @@
 # What's new in 2fold
 
 One section per version, newest first. `release.sh` takes the "- " lines under a version's
-heading as the notes the release page shows, so they are written for the people who use 2fold.
+heading as the notes that the update window and the release page show, so they are written for
+the people who use 2fold.
+
+## 1.1
+
+- 2fold now updates itself: when a new version is out, a small window says what's new and installs it when you choose Install Now. Your open documents are saved first and open again afterwards.
+- 2fold › Check for Updates… looks right away; Settings › Software update can switch the automatic check off.
+- To look for new versions, 2fold downloads one small file from its GitHub page. Nothing about you or your documents is sent, and every update is checked against 2fold's own signature before it is installed.
 
 ## 1.0
 

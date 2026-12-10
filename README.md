@@ -7,7 +7,7 @@
 </p>
 
 <p align="center"><b>A Markdown reader and editor for the Mac.</b><br>
-Small (8.5 MB), fast, fully offline. No ads, no account, no subscription.</p>
+Small (8.5 MB), fast, works offline. No ads, no account, no subscription.</p>
 
 <p align="center">
   <a href="https://github.com/Ava-AgentOne/2fold/releases/latest"><strong>Download the latest version</strong></a>
@@ -51,6 +51,9 @@ Small (8.5 MB), fast, fully offline. No ads, no account, no subscription.</p>
   three page widths.
 - Print and Export as PDF, laid out for paper.
 - **Finder preview:** select a Markdown file in Finder and press Space to see it drawn.
+- **Updates:** 2fold looks for a new version now and then and offers it in a small window, with
+  what's new; it installs it when you say so. To look, it downloads one small file from this
+  page: nothing about you or your files is sent. Settings › Software update switches it off.
 
 ## Install
 
@@ -64,6 +67,7 @@ Small (8.5 MB), fast, fully offline. No ads, no account, no subscription.</p>
    Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
 
 The Finder preview (select a Markdown file and press Space) works once 2fold has been opened.
+From version 1.1 on, 2fold updates itself (it asks first).
 
 ## Make it the Markdown app
 
@@ -76,7 +80,7 @@ Needs macOS 14 (Sonoma) or later. No Xcode needed, only the Command Line Tools:
 
 ```bash
 ./build.sh             # builds build/2fold.app
-./build.sh --selftest  # builds, then runs 2fold's 42 checks (no window opens)
+./build.sh --selftest  # builds, then runs 2fold's 45 checks (no window opens)
 ./build.sh --install   # builds, puts 2fold in Applications and starts it
 ```
 

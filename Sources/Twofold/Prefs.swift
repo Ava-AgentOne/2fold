@@ -17,6 +17,10 @@ enum Prefs {
         static let showSidebar = "showSidebar"
         static let sidebarMode = "sidebarMode"        // contents | files
         static let spellCheck = "spellCheck"
+        static let checkForUpdates = "checkForUpdates"     // Bool: look for new versions (on unless switched off)
+        static let lastUpdateCheck = "lastUpdateCheck"     // Date of the last check that worked
+        static let updateWindowShown = "updateWindowShown" // the version whose window opened by itself
+        static let updateAttempt = "updateAttempt"         // the version 2fold quit to install
     }
 
     static let ourKeys = [Key.appearance, Key.readingFont, Key.pageWidth, Key.inlineMath, Key.keepLineBreaks,
@@ -33,7 +37,8 @@ enum Prefs {
             Key.editorFontSize: 13.0,
             Key.showSidebar: true,
             Key.sidebarMode: "contents",
-            Key.spellCheck: true
+            Key.spellCheck: true,
+            Key.checkForUpdates: true
         ])
     }
 
@@ -43,6 +48,7 @@ enum Prefs {
     static var inlineMath: String { get { d.string(forKey: Key.inlineMath) ?? "auto" } set { set(newValue, Key.inlineMath) } }
     static var keepLineBreaks: Bool { get { d.bool(forKey: Key.keepLineBreaks) } set { set(newValue, Key.keepLineBreaks) } }
     static var spellCheck: Bool { get { d.bool(forKey: Key.spellCheck) } set { set(newValue, Key.spellCheck) } }
+    static var checkForUpdates: Bool { d.bool(forKey: Key.checkForUpdates) }
     static var showSidebar: Bool { get { d.bool(forKey: Key.showSidebar) } set { d.set(newValue, forKey: Key.showSidebar) } }
     static var sidebarMode: String { get { d.string(forKey: Key.sidebarMode) ?? "contents" } set { d.set(newValue, forKey: Key.sidebarMode) } }
 

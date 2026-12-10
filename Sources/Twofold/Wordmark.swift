@@ -85,7 +85,7 @@ struct AboutView: View {
             Text(version)
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
-            Text("Reads and edits Markdown, entirely on your Mac.\nNo internet, no ads, no account.")
+            Text("Reads and edits Markdown, entirely on your Mac.\nNo ads, no account; online only for updates.")
                 .font(.system(size: 12))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)   // the window grows to fit every line

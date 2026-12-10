@@ -83,6 +83,8 @@ struct WelcomeView: View {
 
 /// 2fold ▸ Settings.
 struct SettingsView: View {
+    @ObservedObject var updater: Updater
+    let openUpdate: @MainActor () -> Void
     @AppStorage(Prefs.Key.appearance) private var appearance = "system"
     @AppStorage(Prefs.Key.readingFont) private var readingFont = "sans"
     @AppStorage(Prefs.Key.pageWidth) private var pageWidth = "readable"
@@ -90,6 +92,12 @@ struct SettingsView: View {
     @AppStorage(Prefs.Key.keepLineBreaks) private var keepLineBreaks = false
     @AppStorage(Prefs.Key.editorFontSize) private var editorFontSize = 13.0
     @AppStorage(Prefs.Key.spellCheck) private var spellCheck = true
+    @AppStorage(Prefs.Key.checkForUpdates) private var checkForUpdates = true
+
+    init(updater: Updater, openUpdate: @escaping @MainActor () -> Void) {
+        self.updater = updater
+        self.openUpdate = openUpdate
+    }
 
     var body: some View {
         Form {
@@ -118,6 +126,14 @@ struct SettingsView: View {
             Section("Editing") {
                 Stepper("Text size: \(Int(editorFontSize)) pt", value: $editorFontSize, in: 9...32, step: 1)
                 Toggle("Check spelling while typing", isOn: $spellCheck)
+            }
+            Section("Software update") {
+                Toggle("Check for new versions automatically", isOn: $checkForUpdates)
+                UpdateStatusRow(updater: updater, openUpdate: openUpdate)
+                Text("To look for new versions, 2fold downloads one small file from its GitHub page. Nothing about you or your documents is sent.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .formStyle(.grouped)

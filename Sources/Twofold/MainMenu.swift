@@ -28,6 +28,7 @@ enum MainMenu {
         NSApp.servicesMenu = services
         bar.addItem(menu("2fold", [
             item("About 2fold", #selector(AppDelegate.showAbout(_:))),
+            item("Check for Updates…", #selector(AppDelegate.checkForUpdates(_:))),
             .separator(),
             item("Settings…", #selector(AppDelegate.showSettings(_:)), ","),
             item("Make 2fold the Default for Markdown Files…", #selector(AppDelegate.makeDefaultApp(_:))),

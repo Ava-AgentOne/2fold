@@ -129,9 +129,47 @@ enum SelfTest {
 
         renderer()
         menuCommands()
+        updates()
 
         print(failures == 0 ? "\nAll checks passed." : "\n\(failures) check(s) failed.")
         return failures == 0 ? 0 : 1
+    }
+
+    /// The updater's parts that need no internet: version order, the update file, the key.
+    private static func updates() {
+        check("Versions compare number by number",
+              VersionNumber.compare("1.10", "1.9") == 1 && VersionNumber.compare("1.1", "1.1.0") == 0
+                && VersionNumber.compare("1.0", "1.1") == -1)
+        let json = #"{"version":"1.2","notes":["A line"],"mac":{"url":"https://github.com/Ava-AgentOne/2fold/releases/download/v1.2/2fold-1.2.zip","sha256":"ab","size":3,"signature":"c2ln"}}"#
+        let feed = try? JSONDecoder().decode(UpdateFeed.self, from: Data(json.utf8))
+        check("The update file (latest.json) reads",
+              feed?.version == "1.2" && feed?.notes == ["A line"] && feed?.mac.size == 3 && feed?.minimumSystemVersion == nil,
+              String(describing: feed))
+        check("This copy carries the release key (it can check updates)", Updater.releaseKey() != nil)
+    }
+
+    /// `2fold --check-update`: reads the release feed once (or `--test-update-feed <url>`) and
+    /// prints what it found.
+    static func checkUpdate() -> Never {
+        _ = NSApplication.shared
+        Task { @MainActor in
+            let updater = Updater()
+            let found = await updater.check()
+            if case .failed(let message) = updater.checkState {
+                print("Check failed: \(message)")
+            } else if found, let release = updater.release {
+                print("Newer version \(release.version) (this copy is \(updater.currentVersion))")
+                print("Notes   " + release.notes.joined(separator: " | "))
+                print("File    \(release.mac.url)")
+                print("        \(release.mac.size ?? 0) bytes, SHA-256 \(release.mac.sha256)")
+            } else {
+                print("No newer version (this copy is \(updater.currentVersion))")
+            }
+            print("Release key in this copy: \(Updater.releaseKey() == nil ? "missing" : "present")")
+            exit(0)
+        }
+        RunLoop.main.run()
+        exit(0)
     }
 
     /// Every menu command 2fold adds has to reach 2fold. Menu items find their handler by
