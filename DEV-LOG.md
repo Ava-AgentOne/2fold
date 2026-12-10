@@ -208,10 +208,52 @@ paragraph first broke mid-sentence (GitHub keeps every line break there); fixed.
 Not checked: the first launch on another Mac (this Mac has 2fold already), including when the
 Finder preview starts working there. Apple Silicon only, like Baro.
 
+### Updates from inside the app (1.1, 2026-12-10, your ask)
+
+2fold now updates itself, like Baro: Baro's updater carried over almost line for line, with
+one change, because 2fold holds documents and Baro doesn't.
+- **What you see:** a minute after 2fold opens, and every 6 hours, it looks for a new version.
+  If there is one, a small window opens by itself (once per version, without taking the
+  keyboard) with what's new, Later and Install Now. **2fold ▸ Check for Updates…** looks right
+  away; while a version waits it reads "Update to 2fold 1.1…". **Settings ▸ Software update**:
+  the switch for the automatic check, and Check Now.
+- **Install Now:** the download is checked first (only from 2fold's GitHub page, its check code,
+  the release key's signature, that it is 2fold in the promised version, the code signature).
+  Only then are your documents saved and closed, as File ▸ Close All does (a question about an
+  untitled document can be cancelled, which stops the install with nothing changed). 2fold
+  quits, the new copy is swapped in, the Finder preview registered again, and 2fold opens with
+  the same documents.
+- **The release key** (your OK): made today, kept only in this Mac's Keychain as "2fold release
+  key"; never shown or uploaded. **Your step: back it up** with `swift Scripts/release-tool.swift
+  backup-key` in the 2fold folder (it puts the key on the clipboard for your password manager;
+  paste it there, then copy something else). Without it, a new Mac couldn't sign updates and
+  people would download the next version by hand once.
+- **Wording:** 2fold now goes online to look for new versions, so "no internet" is gone: the About
+  window says "No ads, no account; online only for updates", the README "works offline", and
+  Settings says what the check sends (one small file is downloaded; nothing about you or your
+  documents is sent). The repository's description too.
+- **Releases** now go like Baro's: `./release.sh test` publishes a test release (no copy is
+  offered it), it is tried on this Mac, then `./release.sh promote` makes it the newest.
+
+Checked: self-test 45 of 45; the offline update tests 19 of 19 (`Scripts/test-update.sh`, with
+throwaway copies and keys: a good update in 4 s, five bad ones refused, only newer versions
+offered, the window once per version, a key change). By eye: the update window, the Settings
+section, the menu item, the About window. Then for real: 1.1 published as a test release; the 2fold
+in Applications, pretending to be 0.0.1, opened the update window by itself, and Install Now
+replaced it with GitHub's copy in about 2 s (every file identical to the zip on GitHub), the
+Finder preview registered again, 2fold still your default for Markdown. A second run with a note
+open (a throwaway one in a scratch folder): it was closed, and 2fold reopened with it, the typed
+edit in place.
+Not checked: an edit typed less than 2 s before Install Now (2fold's own autosave saved the test
+edit first); it is saved the way File ▸ Close saves.
+
 ## Not done / to decide
 
 - Not checked by eye in the app (windows were behind others, where macOS stops drawing
   web pages): the Read-view divider fix. Checked in code and by the layout.
 - On GitHub since 2026-12-10 (public, MIT). New changes go there only when you say so.
 - Not tried on another Mac: the download's first launch, and when its Finder preview starts working.
-- Ideas: Export as HTML, Quick Look thumbnails, wiki-links, updates from inside the app (as Baro does), an Intel build.
+- 1.1 is a test release: promote it (`./release.sh promote 1.1`) on your word. Copies of 1.0 can't
+  update themselves: they need 1.1 downloaded once.
+- Your step: back up the release key (`swift Scripts/release-tool.swift backup-key`).
+- Ideas: Export as HTML, Quick Look thumbnails, wiki-links, an Intel build.
