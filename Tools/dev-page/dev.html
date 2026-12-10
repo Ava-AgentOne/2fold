@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="Web/">
+<title>2fold dev page</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="vendor/hljs/styles/github.min.css" media="print, (prefers-color-scheme: light)">
+<link rel="stylesheet" href="vendor/hljs/styles/github-dark.min.css" media="screen and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="twofold.css">
+<style>
+  #devbar { position: fixed; top: 0; right: 0; z-index: 9; font: 12px -apple-system, sans-serif; background: #fffe;
+            color: #333; padding: 6px 10px; border-bottom-left-radius: 8px; box-shadow: 0 1px 4px #0003; }
+</style>
+</head>
+<body>
+<div id="devbar"><select id="pick"></select> <span id="stat">…</span></div>
+<main id="content"></main>
+<script>
+  window.twofoldDevLog = [];
+  window.twofoldDevSink = (m) => {
+    twofoldDevLog.push(m);
+    if (m.type === 'rendered') document.getElementById('stat').textContent =
+      `${m.ms} ms · ${m.words.toLocaleString()} words · ${m.headings.length} headings`;
+  };
+</script>
+<script src="vendor/markdown-it.min.js"></script>
+<script src="vendor/markdown-it-footnote.min.js"></script>
+<script src="vendor/markdown-it-deflist.min.js"></script>
+<script src="vendor/markdown-it-mark.min.js"></script>
+<script src="vendor/markdown-it-sub.min.js"></script>
+<script src="vendor/markdown-it-sup.min.js"></script>
+<script src="vendor/markdown-it-emoji.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/hljs/highlight.min.js"></script>
+<script src="vendor/hljs/languages.min.js"></script>
+<script src="twofold-render.js"></script>
+<script src="twofold.js"></script>
+<script src="../dev.js"></script>
+</body>
+</html>

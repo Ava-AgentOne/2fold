@@ -1,0 +1,346 @@
+/* 2fold: how a Markdown page looks. Light colours are the default (and always used for
+   printing); dark colours apply on screen when the Mac is in dark mode. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #1f2328;
+  --strong: #0f1419;
+  --muted: #59636e;
+  --faint: #818b98;
+  --border: #d5dbe1;
+  --hairline: #e8ecf0;
+  --surface: #f5f7f9;
+  --surface-2: #eceff3;
+  --link: #0969da;
+  --accent: #0969da;
+  --mark: #fff2a8;
+  --selection: rgba(9, 105, 218, 0.17);
+  --note: #0969da;
+  --tip: #1a7f37;
+  --important: #8250df;
+  --warning: #9a6700;
+  --caution: #cf222e;
+  --find: rgba(255, 196, 0, 0.42);
+  --find-now: #ff9f0a;
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "SF Arabic", "Geeza Pro", sans-serif;
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "SF Arabic", "Geeza Pro", serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --body-font: var(--sans);
+  --measure: 46rem;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1e20;
+    --text: #dfe3e8;
+    --strong: #f3f5f7;
+    --muted: #9ba4ae;
+    --faint: #6f7883;
+    --border: #3b4048;
+    --hairline: #2e3238;
+    --surface: #25272b;
+    --surface-2: #2d3035;
+    --link: #5aa7ff;
+    --accent: #4c9bff;
+    --mark: rgba(255, 214, 10, 0.28);
+    --selection: rgba(76, 155, 255, 0.3);
+    --note: #4c9bff;
+    --tip: #3fb950;
+    --important: #a371f7;
+    --warning: #d29922;
+    --caution: #f85149;
+    --find: rgba(255, 214, 10, 0.32);
+  }
+}
+
+html[data-font="serif"] { --body-font: var(--serif); }
+html[data-width="wide"] { --measure: 64rem; }
+html[data-width="full"] { --measure: none; }
+
+html { background: var(--bg); scroll-padding-top: 14px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 var(--body-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+::selection { background: var(--selection); }
+
+#content {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 36px 48px 120px;
+  overflow-wrap: break-word;
+}
+@media (max-width: 640px) { #content { padding: 22px 20px 96px; } }
+#content > :first-child { margin-top: 0 !important; }
+
+/* ---- Text -------------------------------------------------------------------------- */
+
+p { margin: 0 0 1em; }
+a { color: var(--link); text-decoration: none; text-underline-offset: 0.18em; }
+a:hover { text-decoration: underline; }
+strong, b { font-weight: 650; color: var(--strong); }
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 0.12em; }
+del, s { color: var(--muted); }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+sub, sup { line-height: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--strong);
+  line-height: 1.28;
+  font-weight: 650;
+  margin: 1.7em 0 0.6em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 2em; font-weight: 700; letter-spacing: -0.022em; margin-top: 0.5em; padding-bottom: 0.28em; border-bottom: 1px solid var(--hairline); }
+h2 { font-size: 1.5em; padding-bottom: 0.24em; border-bottom: 1px solid var(--hairline); }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.06em; }
+h5 { font-size: 0.95em; }
+h6 { font-size: 0.9em; color: var(--muted); }
+
+hr { height: 1px; border: 0; background: var(--border); margin: 2.2em 0; }
+
+/* ---- Arabic and other right-to-left text --------------------------------------------- */
+
+#content :is(p, li, dd, dt, td, th, blockquote, h1, h2, h3, h4, h5, h6):dir(rtl) { letter-spacing: 0; }
+#content :is(p, li, dd, td, blockquote):dir(rtl) { line-height: 1.9; }
+#content :is(ul, ol):dir(ltr) > li:dir(rtl),
+#content :is(ul, ol):dir(rtl) > li:dir(ltr) { list-style-position: inside; }
+
+/* ---- Lists --------------------------------------------------------------------------- */
+
+ul, ol { margin: 0 0 1em; padding-inline-start: 1.7em; }
+li { margin: 0.22em 0; }
+li > p { margin: 0.35em 0; }
+li > :is(ul, ol) { margin: 0.2em 0; }
+li::marker { color: var(--faint); }
+ol > li::marker { font-variant-numeric: tabular-nums; }
+
+.contains-task-list { padding-inline-start: 1.55em; }
+.task-list-item { list-style: none; }
+input.twofold-task {
+  width: 1.02em;
+  height: 1.02em;
+  margin: 0;
+  margin-inline: -1.5em 0.48em;
+  vertical-align: -0.14em;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.task-list-item:has(> p > input.twofold-task:checked),
+.task-list-item:has(> input.twofold-task:checked) { color: var(--muted); }
+
+dl { margin: 0 0 1em; }
+dt { font-weight: 650; color: var(--strong); margin-top: 0.8em; }
+dd { margin: 0.2em 0 0.6em; margin-inline-start: 1.5em; }
+
+/* ---- Quotes and GitHub alerts ---------------------------------------------------------- */
+
+blockquote {
+  margin: 0 0 1em;
+  padding: 0.1em 1em;
+  color: var(--muted);
+  border-inline-start: 0.25em solid var(--border);
+}
+blockquote > :last-child, .twofold-alert > :last-child { margin-bottom: 0; }
+
+.twofold-alert {
+  --alert: var(--note);
+  margin: 0 0 1em;
+  padding: 0.6em 1em 0.7em;
+  border-inline-start: 0.25em solid var(--alert);
+  background: color-mix(in srgb, var(--alert) 7%, transparent);
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+}
+.twofold-alert-title { display: flex; align-items: center; gap: 0.45em; margin: 0 0 0.3em; font-weight: 650; color: var(--alert); }
+.twofold-alert-title svg { flex: none; }
+.twofold-alert-title::after { content: attr(data-label); }
+.twofold-alert-tip { --alert: var(--tip); }
+.twofold-alert-important { --alert: var(--important); }
+.twofold-alert-warning { --alert: var(--warning); }
+.twofold-alert-caution { --alert: var(--caution); }
+
+/* ---- Code ---------------------------------------------------------------------------- */
+
+code, kbd, samp, pre { font-family: var(--mono); }
+:not(pre) > code {
+  font-size: 0.85em;
+  padding: 0.14em 0.38em;
+  border-radius: 5px;
+  background: var(--surface-2);
+  white-space: break-spaces;
+  unicode-bidi: isolate;
+}
+.twofold-code { position: relative; margin: 0 0 1em; direction: ltr; text-align: left; }
+.twofold-code pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.twofold-code pre code { font-size: inherit; padding: 0; background: none; white-space: pre; }
+.twofold-code .hljs { background: transparent !important; padding: 0 !important; color: inherit; }
+.twofold-code-bar {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.twofold-code:hover .twofold-code-bar, .twofold-code-bar:focus-within { opacity: 1; }
+.twofold-code-lang { font: 11px var(--sans); color: var(--faint); }
+.twofold-copy {
+  font: 500 11px var(--sans);
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+.twofold-copy:hover { color: var(--strong); }
+.twofold-copy.done { color: var(--tip); border-color: var(--tip); }
+
+/* Slim scroll bars for wide code, tables and formulas, instead of the system's thick ones. */
+:is(.twofold-code pre, .twofold-mermaid-source, .twofold-table-wrap, .twofold-math)::-webkit-scrollbar { height: 7px; width: 7px; }
+:is(.twofold-code pre, .twofold-mermaid-source, .twofold-table-wrap, .twofold-math)::-webkit-scrollbar-track { background: transparent; }
+:is(.twofold-code pre, .twofold-mermaid-source, .twofold-table-wrap, .twofold-math)::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--faint) 38%, transparent);
+  border-radius: 4px;
+}
+:is(.twofold-code pre, .twofold-mermaid-source, .twofold-table-wrap, .twofold-math):hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--faint) 65%, transparent);
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 5px;
+  font-size: 0.78em;
+  line-height: 1.1;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  vertical-align: 0.05em;
+}
+
+/* ---- Tables ---------------------------------------------------------------------------- */
+
+.twofold-table-wrap { overflow-x: auto; margin: 0 0 1.1em; }
+table { border-collapse: collapse; border-spacing: 0; font-size: 0.94em; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 13px; border: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface); font-weight: 650; color: var(--strong); text-align: start; }
+tbody tr:nth-child(2n) td { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+td > :last-child, th > :last-child { margin-bottom: 0; }
+
+/* ---- Pictures, maths, diagrams --------------------------------------------------------- */
+
+img { max-width: 100%; height: auto; }
+img.twofold-img-missing { min-width: 32px; min-height: 20px; outline: 1px dashed var(--border); outline-offset: 2px; }
+video { max-width: 100%; }
+
+.twofold-math { margin: 0 0 1em; overflow-x: auto; overflow-y: hidden; text-align: center; }
+.katex { font-size: 1.08em; }
+.twofold-tex { color: var(--muted); }
+.twofold-tex-error { color: var(--caution); }
+
+.twofold-mermaid { margin: 0 0 1.1em; text-align: center; }
+.twofold-mermaid-svg svg { max-width: 100%; height: auto; }
+.twofold-mermaid-source {
+  text-align: left; direction: ltr; margin: 0; padding: 14px 16px; overflow: auto;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
+  font-size: 12.8px; line-height: 1.55;
+}
+.twofold-mermaid-message { color: var(--caution); font-size: 0.85em; text-align: start; margin: 0 0 0.4em; }
+
+/* ---- The "---" settings block at the top of some files --------------------------------- */
+
+.twofold-frontmatter {
+  margin: 0 0 1.8em;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.86em;
+  overflow: hidden;
+}
+.twofold-frontmatter summary {
+  cursor: pointer;
+  padding: 7px 12px;
+  color: var(--muted);
+  font-weight: 600;
+  user-select: none;
+}
+.twofold-count { font-weight: 500; color: var(--faint); margin-inline-start: 0.25em; }
+.twofold-frontmatter table { width: 100%; font-size: 1em; }
+.twofold-frontmatter :is(th, td) { border: 0; border-top: 1px solid var(--hairline); padding: 6px 12px; background: none !important; }
+.twofold-frontmatter th { width: 1%; white-space: nowrap; color: var(--muted); font-weight: 500; }
+.twofold-chip {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 1px 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+.twofold-fm-nested, .twofold-fm-text { margin: 0; white-space: pre-wrap; }
+.twofold-fm-nested { font: 0.92em/1.5 var(--mono); }
+
+/* ---- Footnotes ------------------------------------------------------------------------- */
+
+.footnotes-sep { margin-top: 2.6em; }
+.footnotes { font-size: 0.88em; color: var(--muted); }
+.footnotes ol { padding-inline-start: 1.4em; }
+.footnote-ref a, .footnote-backref { text-decoration: none; }
+
+/* ---- Find, jumps, empty files ---------------------------------------------------------- */
+
+::highlight(twofold-find) { background-color: var(--find); }
+::highlight(twofold-find-current) { background-color: var(--find-now); color: #000; }
+
+.twofold-flash { animation: twofold-flash 1.3s ease-out; border-radius: 4px; }
+@keyframes twofold-flash {
+  from { background-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  to { background-color: transparent; }
+}
+
+.twofold-empty { color: var(--faint); text-align: center; margin-top: 28vh; }
+
+/* ---- Paper ------------------------------------------------------------------------------ */
+
+@page { margin: 16mm 15mm; }
+@media print {
+  html, body { background: #fff !important; }
+  body { font-size: 11pt; }
+  #content { max-width: none; padding: 0; }
+  .twofold-code-bar, .twofold-frontmatter { display: none !important; }
+  .twofold-code pre, .twofold-mermaid-source {
+    white-space: pre-wrap; word-break: break-word; overflow: visible; box-sizing: border-box; width: 100%;
+  }
+  .twofold-code pre code { white-space: pre-wrap; }
+  .twofold-table-wrap { overflow: visible; }
+  pre, blockquote, .twofold-alert, .twofold-math, .twofold-mermaid, img, tr, .twofold-table-wrap, .twofold-keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  /* Paper keeps the tints that carry meaning: highlights, code, notes, table headings. */
+  mark, code, pre, kbd, th, .twofold-alert, .twofold-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #b8c0c9; }
+  ::highlight(twofold-find), ::highlight(twofold-find-current) { background-color: transparent; color: inherit; }
+}

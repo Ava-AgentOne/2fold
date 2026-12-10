@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only 2fold's own files may run here. A Markdown file can show pictures, but it can
+     never run code, load scripts, open frames or send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src twofold-app:; style-src twofold-app: 'unsafe-inline'; img-src twofold-app: twofold-file: https: http: data: blob:; font-src twofold-app: data:; media-src twofold-file: https:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>2fold</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="vendor/hljs/styles/github.min.css" media="print, (prefers-color-scheme: light)">
+<link rel="stylesheet" href="vendor/hljs/styles/github-dark.min.css" media="screen and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="twofold.css">
+</head>
+<body>
+<main id="content"></main>
+<script src="vendor/markdown-it.min.js"></script>
+<script src="vendor/markdown-it-footnote.min.js"></script>
+<script src="vendor/markdown-it-deflist.min.js"></script>
+<script src="vendor/markdown-it-mark.min.js"></script>
+<script src="vendor/markdown-it-sub.min.js"></script>
+<script src="vendor/markdown-it-sup.min.js"></script>
+<script src="vendor/markdown-it-emoji.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/hljs/highlight.min.js"></script>
+<script src="vendor/hljs/languages.min.js"></script>
+<script src="twofold-render.js"></script>
+<script src="twofold.js"></script>
+</body>
+</html>

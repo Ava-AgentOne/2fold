@@ -1,0 +1,15 @@
+# build output
+.build/
+build/
+.DS_Store
+
+# written into this folder by the Claude Code projects hub: never commit
+Conversations/
+_raw-sessions/
+Terminal-Sessions.md
+Runtime-AI-Calls.md
+*.private.md
+
+# test files dropped into the test page (often links to personal files); only the tour is kept
+Tools/dev-page/samples/*
+!Tools/dev-page/samples/feature-tour.md
