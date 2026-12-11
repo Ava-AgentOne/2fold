@@ -247,13 +247,24 @@ edit in place.
 Not checked: an edit typed less than 2 s before Install Now (2fold's own autosave saved the test
 edit first); it is saved the way File ▸ Close saves.
 
+## 2026-12-11 — 1.1 released to everyone (your word)
+
+`./release.sh promote 1.1` made 1.1 the newest release. Checked: GitHub lists it as Latest; the
+README's download link and the update file both lead to 1.1; a copy pretending to be older is
+offered 1.1 with its notes; your installed 2fold says it is the newest; the disk image behind the
+download link is the one built here. For a minute or two after the promotion, GitHub's address
+for the newest update file still answered "not found" (its cache catching up), so the check right
+after promoting said there was nothing to offer; a minute later it was fine.
+
+From now on, copies of 1.1 update themselves when a newer version is promoted. Copies of 1.0
+need 1.1 downloaded once.
+
 ## Not done / to decide
 
 - Not checked by eye in the app (windows were behind others, where macOS stops drawing
   web pages): the Read-view divider fix. Checked in code and by the layout.
 - On GitHub since 2026-12-10 (public, MIT). New changes go there only when you say so.
 - Not tried on another Mac: the download's first launch, and when its Finder preview starts working.
-- 1.1 is a test release: promote it (`./release.sh promote 1.1`) on your word. Copies of 1.0 can't
-  update themselves: they need 1.1 downloaded once.
+- Copies of 1.0 can't update themselves: they need 1.1 downloaded once.
 - Your step: back up the release key (`swift Scripts/release-tool.swift backup-key`).
 - Ideas: Export as HTML, Quick Look thumbnails, wiki-links, an Intel build.

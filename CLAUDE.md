@@ -163,8 +163,12 @@ pages, coral #): he turned down new icons.
   after 2 s; no welcome window), `--test-pretend-version <v>`, `--test-install-now`, and
   `--check-update` (prints what the feed offers).
 - 1.0 has no updater: its copies move to 1.1 by hand, once.
+- **Released:** 1.1 promoted to everyone 2026-12-11 (his word). Right after `promote`, GitHub's
+  `releases/latest/download/latest.json` can answer 404 for a minute or two while its cache
+  catches up (promote's own check then says "doesn't offer updates yet"): re-run
+  `build/2fold.app/Contents/MacOS/2fold --check-update --test-pretend-version 0.0.1` a minute later.
 
-## Capability inventory (v1.1, updated 2026-12-10)
+## Capability inventory (v1.1, released 2026-12-11)
 
 - Opens .md/.markdown/.mdown/.mkd/.mkdn/.mdwn/.mdtxt/.mdtext (and plain text as an
   alternate). **The owner's default app for Markdown since 2026-12-09** (he said yes;
